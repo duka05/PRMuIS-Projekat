@@ -1,0 +1,125 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Stranica-1" id="azA-0aaNmHIbnD2k_Dys">
+    <mxGraphModel dx="2377" dy="1239" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2336" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="306" width="467" x="92" y="-62" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;UDP utičnica, port 50001&lt;/font&gt;&lt;font face=&quot;monospace&quot;&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="91" width="120" x="127" y="-3" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-29" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-30" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;Poruka&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1262" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;TCP utičnica, port 51000&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="120" x="127" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Obrada zahteva i podaci o parkinzima&lt;/font&gt;" vertex="1">
+          <mxGeometry height="109" width="154" x="348" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-12" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-2">
+          <mxGeometry relative="1" x="0.052" as="geometry">
+            <Array as="points">
+              <mxPoint x="-7" y="-59" />
+              <mxPoint x="-7" y="19.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-18" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;UDP: PRIJAVA /&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;&amp;nbsp;IP:port TCP utičnice&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5976" as="geometry">
+            <mxPoint x="-22" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-13" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-53.6" y="-17" />
+              <mxPoint x="-53.6" y="138" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-21" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;TCP: stanje, zahtev,&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;potvrda, oslobađanje, račun&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.7087" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Klijent 1&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="120" x="-456" y="-80" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-14" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-77" y="63.5" />
+              <mxPoint x="-77" y="42.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-19" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;UDP: PRIJAVA /&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;IP:port TCP utičnice&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6818" as="geometry">
+            <mxPoint x="17" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-16" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-3">
+          <mxGeometry relative="1" x="-0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="-76" y="102.8" />
+              <mxPoint x="-76" y="162" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-23" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;TCP: stanje, zahtev,&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;potvrda, oslobađanje, račun&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6772" y="-2" as="geometry">
+            <mxPoint x="23" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Klijent 2&lt;/font&gt;" vertex="1">
+          <mxGeometry height="82" width="120" x="-456" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-15" edge="1" parent="1" source="I89HYEVx6mYqP2Cdf3bd-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-2">
+          <mxGeometry relative="1" x="0.0013" as="geometry">
+            <Array as="points">
+              <mxPoint x="-6.4" y="197.5" />
+              <mxPoint x="-6.4" y="65.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-20" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;UDP: PRIJAVA /&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 100%; font-size: 11px;&quot;&gt;IP:port TCP utičnice&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6875" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-17" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.999;exitY=0.735;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitPerimeter=0;startArrow=classic;startFill=1;" target="I89HYEVx6mYqP2Cdf3bd-3">
+          <mxGeometry relative="1" x="0.0106" as="geometry">
+            <Array as="points">
+              <mxPoint x="19.2" y="232.3" />
+              <mxPoint x="19.2" y="186.8" />
+            </Array>
+            <mxPoint x="-336.1199999999999" y="232.2700000000002" as="sourcePoint" />
+            <mxPoint x="126.99999999999977" y="181" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-25" connectable="0" parent="I89HYEVx6mYqP2Cdf3bd-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;line-height: 8px; font-size: 11px;&quot;&gt;TCP: stanje, zahtev,&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;line-height: 8px; font-size: 11px;&quot;&gt;potvrda, oslobađanje, račun&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5517" y="1" as="geometry">
+            <mxPoint x="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Klijent 3&lt;/font&gt;" vertex="1">
+          <mxGeometry height="82" width="120" x="-456" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;Server (dispečer)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="37" width="175" x="232" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="I89HYEVx6mYqP2Cdf3bd-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp;Obrada zahteva na serveru:&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; 1. Zahtev za zauzeće: provera slobodnih mesta&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;→ potvrda sa brojem zahteva i brojem mesta, ili greška&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; 2. Oslobađanje: provera broja zahteva&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;→ račun, ili greška&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; 3. Potvrda računa: server ne odgovara&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="174" width="467" x="92" y="270" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

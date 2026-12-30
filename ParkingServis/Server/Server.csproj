@@ -43,8 +43,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DispecerParkinga.cs" />
+    <Compile Include="KlijentInfo.cs" />
+    <Compile Include="MrezniServer.cs" />
+    <Compile Include="Parking.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Statistika.cs" />
+    <Compile Include="UnosParkinga.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

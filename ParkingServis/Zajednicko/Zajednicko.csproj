@@ -42,7 +42,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Automobil.cs" />
+    <Compile Include="Poruka.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Serijalizacija.cs" />
+    <Compile Include="TipPoruke.cs" />
     <Compile Include="Zauzece.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

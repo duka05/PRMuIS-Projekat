@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Server
 {
@@ -10,6 +7,20 @@ namespace Server
     {
         static void Main(string[] args)
         {
+            Console.WriteLine("=== PARKING SERVIS - SERVER ===\n");
+
+            List<Parking> parkinzi = UnosParkinga.Unesi();
+
+            Console.WriteLine("\nStanje parkinga:");
+            foreach (Parking parking in parkinzi)
+            {
+                Console.WriteLine("Parking " + parking.BrojParkinga + ": "
+                    + parking.ZauzetoMesta + "/" + parking.UkupnoMesta
+                    + " zauzeto, cena po satu: " + parking.CenaPoSatu);
+            }
+
+            Console.WriteLine("\nPritisnite Enter za kraj.");
+            Console.ReadLine();
         }
     }
 }

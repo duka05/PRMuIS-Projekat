@@ -22,6 +22,9 @@ namespace Server
             MrezniServer server = new MrezniServer(parkinzi);
             server.OtvoriUticnice();
 
+            Console.WriteLine("\nCekam prijavu klijenta...");
+            server.ObradiPrijavu();
+
             Console.WriteLine("\nPritisnite Enter za kraj.");
             Console.ReadLine();
         }

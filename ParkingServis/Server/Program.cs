@@ -19,6 +19,9 @@ namespace Server
                     + " zauzeto, cena po satu: " + parking.CenaPoSatu);
             }
 
+            MrezniServer server = new MrezniServer(parkinzi);
+            server.OtvoriUticnice();
+
             Console.WriteLine("\nPritisnite Enter za kraj.");
             Console.ReadLine();
         }

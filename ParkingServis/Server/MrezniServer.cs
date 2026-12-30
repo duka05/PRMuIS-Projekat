@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using Zajednicko;
 
 namespace Server
 {
@@ -12,6 +13,7 @@ namespace Server
         private const int TcpPort = 51000;
 
         private List<Parking> parkinzi;
+        private List<KlijentInfo> klijenti;
         private IPAddress adresaServera;
         private Socket udpUticnica;
         private Socket tcpUticnica;
@@ -19,6 +21,7 @@ namespace Server
         public MrezniServer(List<Parking> parkinzi)
         {
             this.parkinzi = parkinzi;
+            klijenti = new List<KlijentInfo>();
             adresaServera = PronadjiAdresu();
         }
 
@@ -51,6 +54,38 @@ namespace Server
                 udpUticnica.SendTo(Encoding.UTF8.GetBytes(odgovor), posiljalac);
                 Console.WriteLine("Prijavio se klijent: " + posiljalac);
             }
+        }
+
+        // Prihvata TCP konekciju, pamti klijenta i salje mu stanje parkinga
+        public void PrihvatiKlijenta()
+        {
+            Socket uticnica = tcpUticnica.Accept();
+
+            KlijentInfo klijent = new KlijentInfo();
+            klijent.Uticnica = uticnica;
+            klijent.Adresa = uticnica.RemoteEndPoint.ToString();
+            klijenti.Add(klijent);
+
+            Poruka stanje = new Poruka();
+            stanje.Tip = TipPoruke.Stanje;
+            stanje.Tekst = NapraviStanje();
+            uticnica.Send(Serijalizacija.UBajtove(stanje));
+
+            Console.WriteLine("Povezan klijent: " + klijent.Adresa);
+        }
+
+        // Pravi tekst sa brojem parkinga i zauzetoscu svakog od njih
+        private string NapraviStanje()
+        {
+            string tekst = "Broj parkinga: " + parkinzi.Count;
+
+            foreach (Parking parking in parkinzi)
+            {
+                tekst += "\nParking " + parking.BrojParkinga + ": "
+                    + parking.ZauzetoMesta + "/" + parking.UkupnoMesta + " zauzeto";
+            }
+
+            return tekst;
         }
 
         // Trazi IPv4 adresu ovog racunara

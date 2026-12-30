@@ -23,6 +23,8 @@ namespace Server
             {
                 case TipPoruke.ZahtevZauzeca:
                     return Zauzmi(primljena.Zauzece, klijent);
+                case TipPoruke.Oslobadjanje:
+                    return Oslobodi(primljena.Tekst, klijent);
                 default:
                     return NapraviGresku("Nepoznat tip poruke.");
             }
@@ -52,6 +54,39 @@ namespace Server
                 Tip = TipPoruke.PotvrdaZauzeca,
                 Tekst = "Zauzeto mesta: " + zauzece.BrojMesta + ", broj zahteva: " + zauzece.BrojZahteva,
                 Zauzece = zauzece
+            };
+        }
+
+        private Poruka Oslobodi(string tekst, KlijentInfo klijent)
+        {
+            // Ocekivani format: "Oslobađam: 12345"
+            string pocetak = "Oslobađam:";
+            int brojZahteva;
+            if (tekst == null || !tekst.StartsWith(pocetak) || !int.TryParse(tekst.Substring(pocetak.Length), out brojZahteva))
+            {
+                return NapraviGresku("Neispravan format poruke za oslobadjanje.");
+            }
+
+            if (!klijent.BrojeviZahteva.Contains(brojZahteva))
+            {
+                return NapraviGresku("Ne postoji vas zahtev sa brojem " + brojZahteva + ".");
+            }
+
+            Zauzece zauzece = zauzeca[brojZahteva];
+            Parking parking = PronadjiParking(zauzece.BrojParkinga);
+
+            parking.ZauzetoMesta -= zauzece.BrojMesta;
+
+            Console.WriteLine("Zahtev " + brojZahteva + ": oslobodjeno " + zauzece.BrojMesta + " mesta.");
+            IspisiStanje(parking);
+
+            zauzeca.Remove(brojZahteva);
+            klijent.BrojeviZahteva.Remove(brojZahteva);
+
+            return new Poruka
+            {
+                Tip = TipPoruke.Racun,
+                Tekst = "Oslobodjeno mesta: " + zauzece.BrojMesta
             };
         }
 

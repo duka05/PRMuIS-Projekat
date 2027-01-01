@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Zajednicko;
 
 namespace Server
@@ -36,6 +37,29 @@ namespace Server
             if (parking == null)
             {
                 return NapraviGresku("Nevalidan zahtev: parking ne postoji.");
+            }
+
+            if (!VremeJeValidno(zauzece.VremeOdlaska))
+            {
+                return NapraviGresku("Nevalidan zahtev: vreme odlaska mora biti kasnije u toku danasnjeg dana.");
+            }
+
+            if (zauzece.BrojMesta <= 0)
+            {
+                return NapraviGresku("Nevalidan zahtev: broj mesta mora biti veci od 0.");
+            }
+
+            int slobodnoMesta = parking.UkupnoMesta - parking.ZauzetoMesta;
+            if (slobodnoMesta == 0)
+            {
+                return NapraviGresku("Parking " + parking.BrojParkinga + " je pun.");
+            }
+
+            // Ako nema dovoljno mesta, zauzima se koliko je moguce
+            if (zauzece.BrojMesta > slobodnoMesta)
+            {
+                Console.WriteLine("Trazeno mesta: " + zauzece.BrojMesta + ", slobodno: " + slobodnoMesta);
+                zauzece.BrojMesta = slobodnoMesta;
             }
 
             parking.ZauzetoMesta += zauzece.BrojMesta;
@@ -88,6 +112,18 @@ namespace Server
                 Tip = TipPoruke.Racun,
                 Tekst = "Oslobodjeno mesta: " + zauzece.BrojMesta
             };
+        }
+
+        private bool VremeJeValidno(string vremeOdlaska)
+        {
+            DateTime vreme;
+            if (!DateTime.TryParseExact(vremeOdlaska, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out vreme))
+            {
+                return false;
+            }
+
+            // Vreme koje je danas vec proslo znacilo bi odlazak tek sledeceg dana
+            return vreme > DateTime.Now;
         }
 
         private Parking PronadjiParking(int brojParkinga)

@@ -65,6 +65,12 @@ namespace Server
                 zauzece.BrojMesta = slobodnoMesta;
             }
 
+            // Cuvaju se podaci samo za automobile koji su dobili mesto
+            if (zauzece.Automobili.Count > zauzece.BrojMesta)
+            {
+                zauzece.Automobili.RemoveRange(zauzece.BrojMesta, zauzece.Automobili.Count - zauzece.BrojMesta);
+            }
+
             parking.ZauzetoMesta += zauzece.BrojMesta;
 
             zauzece.BrojZahteva = NoviBrojZahteva();
@@ -106,6 +112,11 @@ namespace Server
 
             Console.WriteLine("Zahtev " + brojZahteva + ": oslobodjeno " + zauzece.BrojMesta + " mesta.");
             IspisiStanje(parking);
+
+            foreach (Automobil automobil in zauzece.Automobili)
+            {
+                Console.WriteLine("Parking napusta: " + automobil);
+            }
 
             int brojSati = IzracunajSate(zauzece);
             decimal iznos = brojSati * zauzece.BrojMesta * parking.CenaPoSatu;

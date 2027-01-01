@@ -12,6 +12,8 @@ namespace Server
         private const int UdpPort = 50001;
         private const int TcpPort = 51000;
 
+        private const int VremeProvere = 10000; // mikrosekunde (10 ms)
+
         private List<Parking> parkinzi;
         private List<KlijentInfo> klijenti;
         private IPAddress adresaServera;
@@ -35,12 +37,34 @@ namespace Server
             tcpUticnica.Bind(new IPEndPoint(IPAddress.Any, TcpPort));
             tcpUticnica.Listen(10);
 
+            udpUticnica.Blocking = false;
+            tcpUticnica.Blocking = false;
+
             Console.WriteLine("\nUDP uticnica za prijavu: " + adresaServera + ":" + UdpPort);
             Console.WriteLine("TCP uticnica: " + adresaServera + ":" + TcpPort);
         }
 
+        // Polling petlja: redom proverava da li na nekoj uticnici ima nesto novo
+        public void Pokreni()
+        {
+            Console.WriteLine("\nServer radi. Cekam klijente...");
+
+            while (true)
+            {
+                if (udpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                {
+                    ObradiPrijavu();
+                }
+
+                if (tcpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                {
+                    PrihvatiKlijenta();
+                }
+            }
+        }
+
         // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
-        public void ObradiPrijavu()
+        private void ObradiPrijavu()
         {
             byte[] bafer = new byte[1024];
             EndPoint posiljalac = new IPEndPoint(IPAddress.Any, 0);
@@ -57,9 +81,10 @@ namespace Server
         }
 
         // Prihvata TCP konekciju, pamti klijenta i salje mu stanje parkinga
-        public void PrihvatiKlijenta()
+        private void PrihvatiKlijenta()
         {
             Socket uticnica = tcpUticnica.Accept();
+            uticnica.Blocking = false;
 
             KlijentInfo klijent = new KlijentInfo();
             klijent.Uticnica = uticnica;

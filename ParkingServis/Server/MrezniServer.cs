@@ -75,19 +75,27 @@ namespace Server
         }
 
         // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
+        // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
         private void ObradiPrijavu()
         {
-            byte[] bafer = new byte[1024];
-            EndPoint posiljalac = new IPEndPoint(IPAddress.Any, 0);
-
-            int brojBajtova = udpUticnica.ReceiveFrom(bafer, ref posiljalac);
-            string poruka = Encoding.UTF8.GetString(bafer, 0, brojBajtova);
-
-            if (poruka == "PRIJAVA")
+            try
             {
-                string odgovor = adresaServera + ":" + TcpPort;
-                udpUticnica.SendTo(Encoding.UTF8.GetBytes(odgovor), posiljalac);
-                Console.WriteLine("Prijavio se klijent: " + posiljalac);
+                byte[] bafer = new byte[1024];
+                EndPoint posiljalac = new IPEndPoint(IPAddress.Any, 0);
+
+                int brojBajtova = udpUticnica.ReceiveFrom(bafer, ref posiljalac);
+                string poruka = Encoding.UTF8.GetString(bafer, 0, brojBajtova);
+
+                if (poruka == "PRIJAVA")
+                {
+                    string odgovor = adresaServera + ":" + TcpPort;
+                    udpUticnica.SendTo(Encoding.UTF8.GetBytes(odgovor), posiljalac);
+                    Console.WriteLine("Prijavio se klijent: " + posiljalac);
+                }
+            }
+            catch (SocketException)
+            {
+                Console.WriteLine("Greska pri prijavi klijenta.");
             }
         }
 

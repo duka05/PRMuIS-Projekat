@@ -49,9 +49,10 @@ namespace Server
         // Polling petlja: redom proverava da li na nekoj uticnici ima nesto novo
         public void Pokreni()
         {
-            Console.WriteLine("\nServer radi. Cekam klijente...");
+            Console.WriteLine("\nServer radi. Cekam klijente... (Q za kraj rada)");
+            bool radi = true;
 
-            while (true)
+            while (radi)
             {
                 if (udpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
                 {
@@ -71,7 +72,26 @@ namespace Server
                         ObradiKlijenta(klijenti[i]);
                     }
                 }
+
+                // Taster Q zavrsava rad servera
+                if (Console.KeyAvailable && Console.ReadKey(true).Key == ConsoleKey.Q)
+                {
+                    radi = false;
+                }
             }
+        }
+
+        // Zatvara uticnice svih klijenata i obe uticnice servera
+        public void ZatvoriUticnice()
+        {
+            foreach (KlijentInfo klijent in klijenti)
+            {
+                klijent.Uticnica.Close();
+            }
+
+            klijenti.Clear();
+            tcpUticnica.Close();
+            udpUticnica.Close();
         }
 
         // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice

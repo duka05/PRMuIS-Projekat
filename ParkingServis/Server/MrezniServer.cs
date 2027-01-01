@@ -75,7 +75,6 @@ namespace Server
         }
 
         // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
-        // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
         private void ObradiPrijavu()
         {
             try

@@ -12,8 +12,11 @@ namespace Server
         private const int UdpPort = 50001;
         private const int TcpPort = 51000;
 
+        private const int VremeProvere = 10000; // mikrosekunde (10 ms)
+
         private List<Parking> parkinzi;
         private List<KlijentInfo> klijenti;
+        private DispecerParkinga dispecer;
         private IPAddress adresaServera;
         private Socket udpUticnica;
         private Socket tcpUticnica;
@@ -22,6 +25,7 @@ namespace Server
         {
             this.parkinzi = parkinzi;
             klijenti = new List<KlijentInfo>();
+            dispecer = new DispecerParkinga(parkinzi);
             adresaServera = PronadjiAdresu();
         }
 
@@ -35,31 +39,70 @@ namespace Server
             tcpUticnica.Bind(new IPEndPoint(IPAddress.Any, TcpPort));
             tcpUticnica.Listen(10);
 
+            udpUticnica.Blocking = false;
+            tcpUticnica.Blocking = false;
+
             Console.WriteLine("\nUDP uticnica za prijavu: " + adresaServera + ":" + UdpPort);
             Console.WriteLine("TCP uticnica: " + adresaServera + ":" + TcpPort);
         }
 
-        // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
-        public void ObradiPrijavu()
+        // Polling petlja: redom proverava da li na nekoj uticnici ima nesto novo
+        public void Pokreni()
         {
-            byte[] bafer = new byte[1024];
-            EndPoint posiljalac = new IPEndPoint(IPAddress.Any, 0);
+            Console.WriteLine("\nServer radi. Cekam klijente...");
 
-            int brojBajtova = udpUticnica.ReceiveFrom(bafer, ref posiljalac);
-            string poruka = Encoding.UTF8.GetString(bafer, 0, brojBajtova);
-
-            if (poruka == "PRIJAVA")
+            while (true)
             {
-                string odgovor = adresaServera + ":" + TcpPort;
-                udpUticnica.SendTo(Encoding.UTF8.GetBytes(odgovor), posiljalac);
-                Console.WriteLine("Prijavio se klijent: " + posiljalac);
+                if (udpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                {
+                    ObradiPrijavu();
+                }
+
+                if (tcpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                {
+                    PrihvatiKlijenta();
+                }
+
+                // Ide se unazad jer se klijent moze ukloniti iz liste
+                for (int i = klijenti.Count - 1; i >= 0; i--)
+                {
+                    if (klijenti[i].Uticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                    {
+                        ObradiKlijenta(klijenti[i]);
+                    }
+                }
+            }
+        }
+
+        // Prima poruku PRIJAVA i vraca klijentu IP adresu i port TCP uticnice
+        private void ObradiPrijavu()
+        {
+            try
+            {
+                byte[] bafer = new byte[1024];
+                EndPoint posiljalac = new IPEndPoint(IPAddress.Any, 0);
+
+                int brojBajtova = udpUticnica.ReceiveFrom(bafer, ref posiljalac);
+                string poruka = Encoding.UTF8.GetString(bafer, 0, brojBajtova);
+
+                if (poruka == "PRIJAVA")
+                {
+                    string odgovor = adresaServera + ":" + TcpPort;
+                    udpUticnica.SendTo(Encoding.UTF8.GetBytes(odgovor), posiljalac);
+                    Console.WriteLine("Prijavio se klijent: " + posiljalac);
+                }
+            }
+            catch (SocketException)
+            {
+                Console.WriteLine("Greska pri prijavi klijenta.");
             }
         }
 
         // Prihvata TCP konekciju, pamti klijenta i salje mu stanje parkinga
-        public void PrihvatiKlijenta()
+        private void PrihvatiKlijenta()
         {
             Socket uticnica = tcpUticnica.Accept();
+            uticnica.Blocking = false;
 
             KlijentInfo klijent = new KlijentInfo();
             klijent.Uticnica = uticnica;
@@ -72,6 +115,44 @@ namespace Server
             uticnica.Send(Serijalizacija.UBajtove(stanje));
 
             Console.WriteLine("Povezan klijent: " + klijent.Adresa);
+        }
+
+        // Cita zahtev klijenta i salje mu odgovor dispecera
+        private void ObradiKlijenta(KlijentInfo klijent)
+        {
+            try
+            {
+                byte[] bafer = new byte[8192];
+                int brojBajtova = klijent.Uticnica.Receive(bafer);
+
+                if (brojBajtova == 0)
+                {
+                    UkloniKlijenta(klijent);
+                    return;
+                }
+
+                Poruka primljena = Serijalizacija.IzBajtova(bafer, brojBajtova);
+                Poruka odgovor = dispecer.ObradiPoruku(primljena, klijent);
+
+                if (odgovor != null)
+                {
+                    klijent.Uticnica.Send(Serijalizacija.UBajtove(odgovor));
+                }
+            }
+            catch (SocketException)
+            {
+                UkloniKlijenta(klijent);
+            }
+        }
+
+        
+
+        // Zatvara uticnicu i brise klijenta, a server nastavlja da radi
+        private void UkloniKlijenta(KlijentInfo klijent)
+        {
+            klijent.Uticnica.Close();
+            klijenti.Remove(klijent);
+            Console.WriteLine("Klijent je prekinuo vezu: " + klijent.Adresa);
         }
 
         // Pravi tekst sa brojem parkinga i zauzetoscu svakog od njih

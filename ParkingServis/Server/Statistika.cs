@@ -1,12 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Server
 {
     internal class Statistika
     {
+        // Ispisuje ukupnu zaradu za svaki parking
+        public static void Ispisi(List<Parking> parkinzi)
+        {
+            Console.WriteLine("\n=== STATISTIKA ===");
+
+            foreach (Parking parking in parkinzi)
+            {
+                Console.WriteLine("Parking " + parking.BrojParkinga
+                    + ": ukupna zarada " + parking.Zarada);
+            }
+        }
     }
 }

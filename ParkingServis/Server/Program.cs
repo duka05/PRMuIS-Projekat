@@ -22,6 +22,12 @@ namespace Server
             MrezniServer server = new MrezniServer(parkinzi);
             server.OtvoriUticnice();
             server.Pokreni();
+
+            Statistika.Ispisi(parkinzi);
+            server.ZatvoriUticnice();
+
+            Console.WriteLine("\nServer je ugasen. Pritisnite Enter za izlaz.");
+            Console.ReadLine();
         }
     }
 }

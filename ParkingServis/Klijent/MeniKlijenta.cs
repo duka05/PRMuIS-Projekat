@@ -89,6 +89,8 @@ namespace Klijent
 
             if (odgovor.Tip == TipPoruke.Racun)
             {
+                // Klijent potvrdjuje racun i tek onda brise broj zahteva
+                Posalji(new Poruka { Tip = TipPoruke.PotvrdaRacuna });
                 brojeviZahteva.Remove(brojZahteva);
             }
         }

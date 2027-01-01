@@ -26,6 +26,9 @@ namespace Server
                     return Zauzmi(primljena.Zauzece, klijent);
                 case TipPoruke.Oslobadjanje:
                     return Oslobodi(primljena.Tekst, klijent);
+                case TipPoruke.PotvrdaRacuna:
+                    Console.WriteLine("Klijent " + klijent.Adresa + " je potvrdio racun.");
+                    return null;
                 default:
                     return NapraviGresku("Nepoznat tip poruke.");
             }
@@ -104,14 +107,28 @@ namespace Server
             Console.WriteLine("Zahtev " + brojZahteva + ": oslobodjeno " + zauzece.BrojMesta + " mesta.");
             IspisiStanje(parking);
 
+            int brojSati = IzracunajSate(zauzece);
+            decimal iznos = brojSati * zauzece.BrojMesta * parking.CenaPoSatu;
+            parking.Zarada += iznos;
+            Console.WriteLine("Racun za zahtev " + brojZahteva + ": " + iznos);
+
             zauzeca.Remove(brojZahteva);
             klijent.BrojeviZahteva.Remove(brojZahteva);
 
             return new Poruka
             {
                 Tip = TipPoruke.Racun,
-                Tekst = "Oslobodjeno mesta: " + zauzece.BrojMesta
+                Tekst = "Racun: " + brojSati + " h x " + zauzece.BrojMesta + " mesta x " + parking.CenaPoSatu + " = " + iznos,
+                Iznos = iznos
             };
+        }
+
+        // Broj zapocetih sati od dolaska do najavljenog odlaska
+        private int IzracunajSate(Zauzece zauzece)
+        {
+            DateTime odlazak = zauzece.VremeDolaska.Date + TimeSpan.Parse(zauzece.VremeOdlaska);
+            TimeSpan trajanje = odlazak - zauzece.VremeDolaska;
+            return (int)Math.Ceiling(trajanje.TotalHours);
         }
 
         private bool VremeJeValidno(string vremeOdlaska)

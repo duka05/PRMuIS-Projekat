@@ -16,6 +16,7 @@ namespace Server
 
         private List<Parking> parkinzi;
         private List<KlijentInfo> klijenti;
+        private DispecerParkinga dispecer;
         private IPAddress adresaServera;
         private Socket udpUticnica;
         private Socket tcpUticnica;
@@ -24,6 +25,7 @@ namespace Server
         {
             this.parkinzi = parkinzi;
             klijenti = new List<KlijentInfo>();
+            dispecer = new DispecerParkinga(parkinzi);
             adresaServera = PronadjiAdresu();
         }
 
@@ -59,6 +61,15 @@ namespace Server
                 if (tcpUticnica.Poll(VremeProvere, SelectMode.SelectRead))
                 {
                     PrihvatiKlijenta();
+                }
+
+                // Ide se unazad jer se klijent moze ukloniti iz liste
+                for (int i = klijenti.Count - 1; i >= 0; i--)
+                {
+                    if (klijenti[i].Uticnica.Poll(VremeProvere, SelectMode.SelectRead))
+                    {
+                        ObradiKlijenta(klijenti[i]);
+                    }
                 }
             }
         }
@@ -97,6 +108,44 @@ namespace Server
             uticnica.Send(Serijalizacija.UBajtove(stanje));
 
             Console.WriteLine("Povezan klijent: " + klijent.Adresa);
+        }
+
+        // Cita zahtev klijenta i salje mu odgovor dispecera
+        private void ObradiKlijenta(KlijentInfo klijent)
+        {
+            try
+            {
+                byte[] bafer = new byte[8192];
+                int brojBajtova = klijent.Uticnica.Receive(bafer);
+
+                if (brojBajtova == 0)
+                {
+                    UkloniKlijenta(klijent);
+                    return;
+                }
+
+                Poruka primljena = Serijalizacija.IzBajtova(bafer, brojBajtova);
+                Poruka odgovor = dispecer.ObradiPoruku(primljena, klijent);
+
+                if (odgovor != null)
+                {
+                    klijent.Uticnica.Send(Serijalizacija.UBajtove(odgovor));
+                }
+            }
+            catch (SocketException)
+            {
+                UkloniKlijenta(klijent);
+            }
+        }
+
+        
+
+        // Zatvara uticnicu i brise klijenta, a server nastavlja da radi
+        private void UkloniKlijenta(KlijentInfo klijent)
+        {
+            klijent.Uticnica.Close();
+            klijenti.Remove(klijent);
+            Console.WriteLine("Klijent je prekinuo vezu: " + klijent.Adresa);
         }
 
         // Pravi tekst sa brojem parkinga i zauzetoscu svakog od njih

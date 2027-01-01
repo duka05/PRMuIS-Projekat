@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net;
 using System.Net.Sockets;
 
 namespace Klijent
@@ -9,12 +10,7 @@ namespace Klijent
 
         static void Main(string[] args)
         {
-            Console.Write("IP adresa servera (Enter za ovaj racunar): ");
-            string ipServera = Console.ReadLine();
-            if (ipServera == "")
-            {
-                ipServera = "127.0.0.1";
-            }
+            string ipServera = UnesiAdresu();
 
             Socket uticnica = PrijavaKlijenta.PoveziSe(ipServera, UDP_PORT);
             if (uticnica == null)
@@ -30,6 +26,25 @@ namespace Klijent
             uticnica.Close();
             Console.WriteLine("Kraj rada. Pritisnite bilo koji taster.");
             Console.ReadKey();
+        }
+
+        private static string UnesiAdresu()
+        {
+            IPAddress adresa;
+            Console.Write("IP adresa servera (Enter za ovaj racunar): ");
+            string unos = Console.ReadLine();
+            while (unos != "" && !IPAddress.TryParse(unos, out adresa))
+            {
+                Console.WriteLine("Neispravna IP adresa.");
+                Console.Write("IP adresa servera (Enter za ovaj racunar): ");
+                unos = Console.ReadLine();
+            }
+
+            if (unos == "")
+            {
+                return "127.0.0.1";
+            }
+            return unos;
         }
     }
 }
